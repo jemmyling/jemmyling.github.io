@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You ❤️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom, #ffe6f0, #ffffff);
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      margin-top: 80px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    input {
+      padding: 10px;
+      margin: 10px;
+      width: 250px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      margin: 10px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: #ff4d88;
+      color: white;
+    }
+
+    #noBtn {
+      background: #ddd;
+      position: relative;
+    }
+
+    p {
+      margin: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- QUIZ -->
+<div id="quiz1" class="screen active">
+  <h2>What is our anniversary?</h2>
+  <input id="a1" placeholder="Answer here..." />
+  <button onclick="check1()">Submit</button>
+</div>
+
+<div id="quiz2" class="screen">
+  <h2>Where did we meet?</h2>
+  <input id="a2" placeholder="Answer here..." />
+  <button onclick="check2()">Submit</button>
+</div>
+
+<div id="quiz3" class="screen">
+  <h2>What is our best inside joke?</h2>
+  <input id="a3" placeholder="Answer here..." />
+  <button onclick="check3()">Submit</button>
+</div>
+
+<!-- FINAL QUESTION -->
+<div id="final" class="screen">
+  <h2>Would you like to view your letter?</h2>
+  <button id="yesBtn" onclick="showLetter()">Yes 💖</button>
+  <button id="noBtn">No 😢</button>
+</div>
+
+<!-- LETTER -->
+<div id="letter" class="screen">
+  <h2>❤️ My Letter ❤️</h2>
+  <p style="max-width: 600px; margin:auto; font-size:18px; line-height:1.6;">
+    To my dearest Chern Yee,<br><br>
+
+    Happy nine months!<br><br>
+
+    From,<br>
+    Jemmy!
+  </p>
+</div>
+
+<script>
+// STEP 1
+function check1() {
+  let a = document.getElementById("a1").value.trim();
+  if (a === "5 August 2025") {
+    switchScreen("quiz1", "quiz2");
+  } else {
+    alert("Try again ❤️");
+  }
+}
+
+// STEP 2
+function check2() {
+  let a = document.getElementById("a2").value.trim().toLowerCase();
+  if (a === "church") {
+    switchScreen("quiz2", "quiz3");
+  } else {
+    alert("Try again ❤️");
+  }
+}
+
+// STEP 3
+function check3() {
+  let a = document.getElementById("a3").value.trim();
+  if (a === "#") {
+    switchScreen("quiz3", "final");
+  } else {
+    alert("Try again ❤️");
+  }
+}
+
+// SCREEN SWITCH
+function switchScreen(hide, show) {
+  document.getElementById(hide).classList.remove("active");
+  document.getElementById(show).classList.add("active");
+}
+
+// SHOW LETTER
+function showLetter() {
+  switchScreen("final", "letter");
+}
+
+// "NO" BUTTON RUNS AWAY
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("click", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
